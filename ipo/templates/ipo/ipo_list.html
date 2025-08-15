@@ -1,0 +1,34 @@
+<!-- ipo/templates/ipo/ipo_list.html -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IPO List</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        h2 {
+            color: #2a7ae2;
+        }
+        li {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Upcoming IPOs</h2>
+    <ul>
+        {% for ipo in ipos %}
+            <li>
+                <strong>{{ ipo.company_name }}</strong><br>
+                Price: ₹{{ ipo.issue_price }}<br>
+                Open: {{ ipo.open_date }} | Close: {{ ipo.close_date }}
+            </li>
+        {% empty %}
+            <li>No IPOs available.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
